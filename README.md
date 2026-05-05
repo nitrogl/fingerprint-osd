@@ -13,6 +13,8 @@ When fingerprint authentication is triggered via [fprintd](https://fprint.freede
 | Retry / swipe issue | 🟠 Amber |
 | Error / disconnected | ⚪ Grey |
 
+> Importantly, this software is merely useful for interacting with the system with a cosmetic feedback! Meaning that the user (not other unprivileged users) could *trigger* an **Accepted** programmatically without meaning an authentication actually happened (see tests at the bottom).
+
 ---
 
 ## Usage note
@@ -78,7 +80,7 @@ sudo apt-get install -f   # fix any missing dependencies
 The system bridge starts automatically. The overlay will launch at your next graphical login. To start the overlay immediately without logging out:
 
 ```bash
-/usr/bin/python3 /usr/lib/fingerprint-osd/fp-overlay.py &
+/usr/bin/python3 -m fp_overlay
 ```
 
 ### Building the .deb yourself
@@ -111,7 +113,7 @@ journalctl -u fp-bridge.service -f
 Fire a test signal manually (as yourself, session bus):
 
 ```bash
-dbus-send --session --type=signal /fp org.example.FPTrigger.Scan
-dbus-send --session --type=signal /fp org.example.FPTrigger.ScanResult string:verify-match
-dbus-send --session --type=signal /fp org.example.FPTrigger.ScanResult string:verify-no-match
+dbus-send --session --type=signal /fp it.metere.FPTrigger.Scan
+dbus-send --session --type=signal /fp it.metere.FPTrigger.ScanResult string:verify-match
+dbus-send --session --type=signal /fp it.metere.FPTrigger.ScanResult string:verify-no-match
 ```
