@@ -2,6 +2,8 @@
 
 `fingerprint-osd` is a lightweight fingerprint authentication on-screen display (OSD) for Linux desktops.
 
+![Screenshot of the overlay by fingerprint-osd](fingerprint-osd.png)
+
 When fingerprint authentication is triggered via [fprintd](https://fprint.freedesktop.org/), an overlay appears over the screen. It updates in real time to reflect your interactions with the fingerprint reader:
 
 | Result | Colour |
