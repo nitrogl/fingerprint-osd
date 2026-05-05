@@ -43,8 +43,8 @@ class Overlay(QtWidgets.QWidget):
         self.setAttribute(QtCore.Qt.WA_ShowWithoutActivating)
         self.setAttribute(QtCore.Qt.WA_TranslucentBackground)
         self.setAttribute(QtCore.Qt.WA_TransparentForMouseEvents)
-        w = self._cfg.getint("position", "window_width")
-        h = self._cfg.getint("position", "window_height")
+        w = self._cfg._get_int("position", "window_width")
+        h = self._cfg._get_int("position", "window_height")
         self.resize(w, h)
 
     def _setup_renderer(self):
@@ -52,9 +52,9 @@ class Overlay(QtWidgets.QWidget):
         self._renderer = QtSvg.QSvgRenderer(icon_path)
 
     def _setup_label(self):
-        w = self._cfg.getint("position", "window_width")
-        y = self._cfg.getint("label", "y")
-        h = self._cfg.getint("label", "height")
+        w = self._cfg._get_int("position", "window_width")
+        y = self._cfg._get_int("label", "y")
+        h = self._cfg._get_int("label", "height")
         self._label = QtWidgets.QLabel("", self)
         self._label.setSizePolicy(QtWidgets.QSizePolicy.Expanding, QtWidgets.QSizePolicy.Expanding)
         self._label.setGeometry(0, y, w, h)
@@ -74,8 +74,8 @@ class Overlay(QtWidgets.QWidget):
         anchor_name = self._cfg.get("position", "anchor").strip().lower()
         ax, ay = cfg_mod.ANCHORS.get(anchor_name, (0.5, 0.5))
         screen = QtWidgets.QApplication.primaryScreen().geometry()
-        off_x  = self._cfg.getint("position", "offset_x")
-        off_y  = self._cfg.getint("position", "offset_y")
+        off_x  = self._cfg._get_int("position", "offset_x")
+        off_y  = self._cfg._get_int("position", "offset_y")
         x = int(screen.x() + screen.width()  * ax - self.width()  * ax) + off_x
         y = int(screen.y() + screen.height() * ay - self.height() * ay) + off_y
         self.move(x, y)
@@ -85,10 +85,10 @@ class Overlay(QtWidgets.QWidget):
             self._label.hide()
             return
         alpha = self._cfg.get("label", "background_alpha_hex")
-        size  = self._cfg.getint("label", "font_size")
-        bold  = self._cfg.getboolean("label", "font_bold")
-        w = self._cfg.getint("position", "window_width")
-        y = self._cfg.getint("label", "y")
+        size  = self._cfg._get_int("label", "font_size")
+        bold  = self._cfg._get_bool("label", "font_bold")
+        w = self._cfg._get_int("position", "window_width")
+        y = self._cfg._get_int("label", "y")
         h = bg_hex.lstrip('#') + alpha
         bg_rgba = tuple(int(h[i:i+2], 16) for i in (0, 2, 4, 6))
         self._label.setText(text)
@@ -155,7 +155,7 @@ class Overlay(QtWidgets.QWidget):
         self.repaint()
 
         if state_key in cfg_mod.TERMINAL_STATES:
-            delay = self._cfg.getint("timing", "dismiss_delay_ms")
+            delay = self._cfg._get_int("timing", "dismiss_delay_ms")
             self._dismiss_timer.stop()
             self._dismiss_timer.start(delay)
 
@@ -167,12 +167,12 @@ class Overlay(QtWidgets.QWidget):
         painter = QtGui.QPainter(self)
         painter.setRenderHint(QtGui.QPainter.Antialiasing)
 
-        ox = self._cfg.getint("icon", "offset_x")
-        oy = self._cfg.getint("icon", "offset_y")
-        sz = self._cfg.getint("icon", "size")
+        ox = self._cfg._get_int("icon", "offset_x")
+        oy = self._cfg._get_int("icon", "offset_y")
+        sz = self._cfg._get_int("icon", "size")
 
         if self._tint_colour:
-            alpha = self._cfg.getint("tint", "alpha")
+            alpha = self._cfg._get_int("tint", "alpha")
             c = QtGui.QColor(self._tint_colour)
             c.setAlpha(alpha)
             painter.setBrush(c)

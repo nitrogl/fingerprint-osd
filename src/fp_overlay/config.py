@@ -137,13 +137,18 @@ def load() -> configparser.ConfigParser:
 
     config_file = next((p for p in CONFIG_CANDIDATES if os.path.exists(p)), None)
     if config_file:
-        cfg.read(config_file)
-        print(f"Config loaded from: {config_file}", flush=True)
+        try:
+            cfg.read(config_file)
+            print(f"Config loaded from: {config_file}", flush=True)
+        except configparser.Error as e:
+            print(f"Config file error in {config_file}: {e}", flush=True)
+            print("Falling back to built-in defaults.", flush=True)
+            cfg = configparser.ConfigParser()
+            cfg.read_dict(DEFAULTS)
     else:
         print("No config file found — using built-in defaults.", flush=True)
 
     return cfg
-
 
 def resolve_icon_path(cfg: configparser.ConfigParser) -> str:
     """
@@ -174,3 +179,17 @@ def state_appearance(cfg: configparser.ConfigParser, state_key: str) -> tuple[st
         s.get(f"{state_key}.background",  "#000000"),
         s.get(f"{state_key}.text_colour", "#ffffff"),
     )
+
+def _get_int(self, section: str, key: str, fallback: int) -> int:
+    try:
+        return self._cfg.getint(section, key)
+    except (ValueError, configparser.Error) as e:
+        print(f"Config warning: [{section}] {key} is invalid ({e}), using {fallback}", flush=True)
+        return fallback
+
+def _get_bool(self, section: str, key: str, fallback: bool) -> bool:
+    try:
+        return self._cfg.getboolean(section, key)
+    except (ValueError, configparser.Error) as e:
+        print(f"Config warning: [{section}] {key} is invalid ({e}), using {fallback}", flush=True)
+        return fallback
