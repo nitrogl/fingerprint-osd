@@ -1,0 +1,14 @@
+[Unit]
+Description=Fingerprint D-Bus Bridge
+Documentation=https://github.com/nitrogl/fingerprint-osd
+After=fprintd.service dbus.service
+Wants=fprintd.service
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 /usr/lib/fingerprint-osd/fp-bridge.py
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
