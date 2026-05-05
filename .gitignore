@@ -1,0 +1,10 @@
+# Debian build output
+*.deb
+*.dsc
+*.tar.*
+*.changes
+*.buildinfo
+debian/.debhelper/
+debian/fingerprint-osd/
+debian/debhelper-build-stamp
+debian/files
