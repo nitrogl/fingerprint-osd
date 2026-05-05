@@ -39,6 +39,19 @@ fp-overlay  (user service, autostarted at login)
 
 No username is hardcoded. The bridge discovers whoever has an active graphical session via `org.freedesktop.login1`.
 
+### Customisation
+
+You might want to use different icons (look for `SVG` ones) or feedback text and colours.
+You can customise some configuration by creating the file `~/.config/fingerprint-osd/fp-overlay.ini`.
+You can make a copy from `/etc`:
+
+```
+mkdir -p ~/.config/fingerprint-osd/
+cp /etc/fingerprint-osd/fp-overlay.ini ~/.config/fingerprint-osd/.
+```
+
+Then modify its content with an editor.
+
 ---
 
 ## Requirements
