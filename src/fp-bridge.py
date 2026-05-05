@@ -44,7 +44,7 @@ def emit_to_sessions(signal_name, *str_args):
         env["DBUS_SESSION_BUS_ADDRESS"] = bus_addr
 
         cmd = [
-            "dbus-send",
+            "/bin/dbus-send",
             "--session",
             "--type=signal",
             "/fp",
