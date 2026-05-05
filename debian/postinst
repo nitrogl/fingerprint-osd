@@ -1,0 +1,25 @@
+#!/bin/sh
+set -e
+
+case "$1" in
+    configure)
+        # Reload systemd so it picks up the new unit files
+        systemctl daemon-reload || true
+
+        # Enable and start the system bridge service
+        systemctl enable fp-bridge.service || true
+        systemctl start fp-bridge.service || true
+
+        # The user overlay is started automatically via XDG autostart at
+        # next login. Optionally also enable the systemd user unit so users
+        # who prefer that path can use it:
+        #   systemctl --user enable fp-overlay.service
+        echo "fp-bridge system service enabled and started."
+        echo "The fp-overlay will launch automatically at your next graphical login."
+        echo "To start it now without logging out, run:"
+        echo "  /usr/bin/python3 /usr/lib/fingerprint-osd/fp-overlay.py &"
+        ;;
+esac
+
+#DEBHELPER#
+exit 0

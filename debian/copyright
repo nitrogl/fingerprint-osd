@@ -1,0 +1,28 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: fingerprint-osd
+Upstream-Contact: Roberto Metere <roberto@metere.it>
+Source: https://github.com/robertometere/fingerprint-osd
+
+Files: src/*
+       systemd/*
+       dbus/*
+       xdg/*
+       debian/*
+Copyright: 2026 Roberto Metere <roberto@metere.it>
+License: GPL-3.0
+
+Files: src/fingerprint.svg
+Copyright: 2026 Roberto Metere <roberto@metere.it>
+License: GPL-3.0
+Comment: Original artwork created by Roberto Metere using Inkscape.
+         No third-party assets are used or bundled.
+
+License: GPL-3.0
+ This program is free software; you can redistribute it and/or modify
+ it under the terms of the GNU General Public License as published by
+ the Free Software Foundation; either version 3 of the License.
+ .
+ This program is distributed in the hope that it will be useful,
+ but WITHOUT ANY WARRANTY; without even the implied warranty of
+ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+ GNU General Public License for more details.

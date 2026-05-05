@@ -1,0 +1,11 @@
+src/fp-bridge.py                        usr/lib/fingerprint-osd/
+src/fingerprint.svg                     usr/lib/fingerprint-osd/fp_overlay/
+src/fp_overlay/__init__.py              usr/lib/fingerprint-osd/fp_overlay/
+src/fp_overlay/__main__.py              usr/lib/fingerprint-osd/fp_overlay/
+src/fp_overlay/config.py               usr/lib/fingerprint-osd/fp_overlay/
+src/fp_overlay/overlay.py              usr/lib/fingerprint-osd/fp_overlay/
+src/fp_overlay/listener.py             usr/lib/fingerprint-osd/fp_overlay/
+src/fp-overlay.ini                      etc/fingerprint-osd/
+systemd/system/fp-bridge.service        lib/systemd/system/
+systemd/user/fp-overlay.service         lib/systemd/user/
+dbus/fingerprint-osd.conf            etc/dbus-1/system.d/
