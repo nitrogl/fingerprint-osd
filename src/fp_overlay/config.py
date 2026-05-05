@@ -127,12 +127,24 @@ DEFAULTS: dict[str, dict[str, str]] = {
 }
 
 # ---------------------------------------------------------------------------
-# Public API
-# ---------------------------------------------------------------------------
+class Config(configparser.ConfigParser):
+    def get_int(self, section: str, key: str, fallback: int = 0) -> int:
+        try:
+            return self.getint(section, key)
+        except (ValueError, configparser.Error) as e:
+            print(f"Config warning: [{section}] {key} is invalid ({e}), using {fallback}", flush=True)
+            return fallback
 
-def load() -> configparser.ConfigParser:
+    def get_bool(self, section: str, key: str, fallback: bool = False) -> bool:
+        try:
+            return self.getboolean(section, key)
+        except (ValueError, configparser.Error) as e:
+            print(f"Config warning: [{section}] {key} is invalid ({e}), using {fallback}", flush=True)
+            return fallback
+
+def load() -> Config:
     """Load config from the first matching candidate path, falling back to defaults."""
-    cfg = configparser.ConfigParser()
+    cfg = Config()
     cfg.read_dict(DEFAULTS)
 
     config_file = next((p for p in CONFIG_CANDIDATES if os.path.exists(p)), None)
@@ -143,7 +155,7 @@ def load() -> configparser.ConfigParser:
         except configparser.Error as e:
             print(f"Config file error in {config_file}: {e}", flush=True)
             print("Falling back to built-in defaults.", flush=True)
-            cfg = configparser.ConfigParser()
+            cfg = Config()
             cfg.read_dict(DEFAULTS)
     else:
         print("No config file found — using built-in defaults.", flush=True)
@@ -179,17 +191,3 @@ def state_appearance(cfg: configparser.ConfigParser, state_key: str) -> tuple[st
         s.get(f"{state_key}.background",  "#000000"),
         s.get(f"{state_key}.text_colour", "#ffffff"),
     )
-
-def _get_int(self, section: str, key: str, fallback: int) -> int:
-    try:
-        return self._cfg.getint(section, key)
-    except (ValueError, configparser.Error) as e:
-        print(f"Config warning: [{section}] {key} is invalid ({e}), using {fallback}", flush=True)
-        return fallback
-
-def _get_bool(self, section: str, key: str, fallback: bool) -> bool:
-    try:
-        return self._cfg.getboolean(section, key)
-    except (ValueError, configparser.Error) as e:
-        print(f"Config warning: [{section}] {key} is invalid ({e}), using {fallback}", flush=True)
-        return fallback
