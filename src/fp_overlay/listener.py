@@ -1,5 +1,5 @@
 """
-listener.py — D-Bus session bus listener for org.example.FPTrigger signals.
+listener.py — D-Bus session bus listener for it.metere.FPTrigger signals.
 
 Receives:
   Scan        — fingerprint scan started; tells Overlay to show scanning state
@@ -20,16 +20,16 @@ class Listener:
         bus.add_signal_receiver(
             self._on_scan,
             signal_name="Scan",
-            dbus_interface="org.example.FPTrigger",
+            dbus_interface="it.metere.FPTrigger",
             path="/fp",
         )
         bus.add_signal_receiver(
             self._on_result,
             signal_name="ScanResult",
-            dbus_interface="org.example.FPTrigger",
+            dbus_interface="it.metere.FPTrigger",
             path="/fp",
         )
-        print("Listening for org.example.FPTrigger signals\u2026", flush=True)
+        print("Listening for it.metere.FPTrigger signals\u2026", flush=True)
 
     # ------------------------------------------------------------------
     # Signal handlers

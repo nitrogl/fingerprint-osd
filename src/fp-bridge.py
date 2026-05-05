@@ -48,7 +48,7 @@ def emit_to_sessions(signal_name, *str_args):
             "--session",
             "--type=signal",
             "/fp",
-            f"org.example.FPTrigger.{signal_name}",
+            f"it.metere.FPTrigger.{signal_name}",
         ] + [f"string:{a}" for a in str_args]
 
         def drop(u=uid):
