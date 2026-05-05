@@ -13,7 +13,8 @@ When fingerprint authentication is triggered via [fprintd](https://fprint.freede
 | Retry / swipe issue | 🟠 Amber |
 | Error / disconnected | ⚪ Grey |
 
-> Importantly, this software is merely useful for interacting with the system with a cosmetic feedback! Meaning that the user (not other unprivileged users) could *trigger* an **Accepted** programmatically without meaning an authentication actually happened (see tests at the bottom).
+> ___NOTE___ This tool provides visual feedback only. It never grants, mediates, or verifies authentication itself.
+> The D-Bus signals it listens to are unauthenticated and could be triggered by any process running as the same user, which is intentional and expected for a cosmetic overlay.
 
 ---
 
@@ -63,6 +64,7 @@ Then modify its content with an editor.
 - Python 3
 - `python3-dbus`
 - `python3-gi`
+- `python3-xlib`
 - `python3-pyqt5` + `python3-pyqt5.qtsvg`
 - `fprintd`
 
@@ -80,7 +82,7 @@ sudo apt-get install -f   # fix any missing dependencies
 The system bridge starts automatically. The overlay will launch at your next graphical login. To start the overlay immediately without logging out:
 
 ```bash
-/usr/bin/python3 -m fp_overlay
+PYTHONPATH=/usr/lib/fingerprint-osd /usr/bin/python3 -m fp_overlay
 ```
 
 ### Building the .deb yourself
